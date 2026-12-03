@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Campi Flegrei from the rim: GNSS geodesy of an accelerating caldera"
+abstract: "GNSS trajectory models, offset detection and Mogi source inversion for the Campi Flegrei caldera uplift, from open NGL time series."
+authors:
+  - family-names: Metry
+    given-names: Peter
+repository-code: "https://github.com/petermetry/campi-flegrei-gnss"
+url: "https://petermetry.github.io"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-03
+keywords:
+  - GNSS
+  - geodesy
+  - volcano deformation
+  - Mogi source
+  - Campi Flegrei
