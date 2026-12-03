@@ -1,0 +1,14 @@
+name: cfgnss
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - pyproj
+  - pytest
+  - pip
+  - pip:
+      - -e .

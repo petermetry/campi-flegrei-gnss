@@ -1,0 +1,6 @@
+LICO  07FEB07  1  Elevation_Cutoff_Changed
+LICO  14OCT21  1  Elevation_Cutoff_Changed
+LICO  22DEC16  1  Antenna_and_Radome_Type_Changed
+LICO  09APR06  2   229.087   172.649  6.3 usp000gvtu
+LICO  16OCT30  2   323.594   234.484  6.6 us1000731j
+LICO  26MAR09  2   162.181    34.517  6.0 us7000s39n

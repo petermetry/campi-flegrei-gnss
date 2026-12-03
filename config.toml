@@ -1,0 +1,88 @@
+# Analysis configuration for the Campi Flegrei GNSS project.
+# Everything the pipeline does is driven from this file.
+
+# Local coordinate origin: Rione Terra, Pozzuoli (approximate centre of uplift).
+[origin]
+name = "Rione Terra (Pozzuoli)"
+lat = 40.8210
+lon = 14.1210
+
+[data]
+frame = "EU"              # NGL plate-fixed frame: Eurasia-fixed IGS20
+raw_dir = "data/raw"
+# Caldera stations (NGL IDs) plus one far-field station (ENAV, ~32 km away).
+stations = ["POIS", "MORU", "LICO", "IPRO", "FRUL", "MAFE", "TAI1", "NAPO", "ENAV"]
+
+[trajectory]
+knot_spacing_yr = 0.25     # spline knot spacing
+smoothing = 1.0            # roughness penalty weight
+outlier_clip_sigma = 4.0
+# NGL flags candidate earthquake steps with a magnitude-distance rule that
+# ignores depth. Only events closer than this are modelled as offsets...
+earthquake_max_distance_km = 100.0
+# ...and these are excluded explicitly:
+#   us7000s39n: 2026-03-09 Mw 6.0 under the Gulf of Naples at ~375 km depth
+#   (deep-focus; no measurable static offset at the surface).
+ignore_events = ["us7000s39n"]
+# Data-driven offset detection on the residuals (45-day median windows).
+detect_threshold_horizontal_mm = 5.0
+detect_threshold_vertical_mm = 12.0
+
+[inversion]
+# Velocity-uncertainty floors (mm/yr). Daily GNSS noise is time-correlated
+# (flicker noise), so white-noise formal errors from the fit are optimistic.
+sigma_floor_horizontal = 1.0
+sigma_floor_vertical = 2.5
+monte_carlo_samples = 400
+# Estimate a uniform horizontal translation alongside the source (absorbs
+# regional tectonic motion relative to stable Eurasia; ENAV anchors it).
+estimate_translation = true
+# Minimum margin (years) between an epoch boundary and a station's first/last day.
+edge_margin_yr = 0.1
+# A station enters an epoch only if it has data on at least this fraction of days.
+min_coverage = 0.7
+# ...and at least half of the days in the first and last part of the epoch.
+boundary_window_yr = 0.15
+
+[implied_rate]
+# Source geometry used to scale rim-station radial motion to uplift at the centre.
+geometry_from = "2016-2018"
+max_distance_km = 16.0
+knot_spacing_yr = 0.5      # smoother spline for rates (they are amplified ~10x)
+smoothing = 2.0
+
+[figures]
+qa_station = "LICO"
+qa_window = [2021.5, 2024.5]
+
+# Each epoch: average velocity between t1 and t2, then a Mogi inversion.
+# geometry_from = hold source position + depth from an earlier epoch, estimate only the volume rate.
+[[epochs]]
+name = "2016-2018"
+t1 = 2016.45
+t2 = 2018.10
+figures = ["map", "tradeoff"]
+note = "POIS (2.3 km from the centre) is operating: the only epoch with near-field coverage, so geometry is resolved here."
+
+[[epochs]]
+name = "2023-2025 free"
+t1 = 2023.60
+t2 = 2025.50
+figures = ["tradeoff"]
+note = "Rim stations only (8-14 km): position is resolved but depth and volume trade off."
+
+[[epochs]]
+name = "2023-2025"
+t1 = 2023.60
+t2 = 2025.50
+geometry_from = "2016-2018"
+figures = ["map"]
+note = "Same data, geometry fixed from 2016-2018; estimates the volume rate. Starts after the LICO/ENAV antenna metadata fix."
+
+[[epochs]]
+name = "2025-2026"
+t1 = 2025.00
+t2 = 2026.75
+geometry_from = "2016-2018"
+figures = ["map"]
+note = "Latest data; only LICO, IPRO, FRUL and ENAV still report."
